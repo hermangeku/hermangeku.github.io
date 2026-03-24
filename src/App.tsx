@@ -24,10 +24,15 @@ const Link = ({ href, children, ...props }: any) => {
   );
 };
 
+import { ModeToggle } from "@/components/mode-toggle";
+
 export default function PortfolioPage() {
   return (
-    <div className="min-h-screen bg-neutral text-foreground">
-      <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto max-w-5xl px-6 py-8 md:py-12">
+        <header className="flex justify-end mb-8">
+          <ModeToggle />
+        </header>
         {/* Hero Section */}
         <section className="mb-24 flex flex-col items-center gap-8 md:flex-row md:gap-16">
           <div className="flex-shrink-0">
@@ -77,7 +82,9 @@ export default function PortfolioPage() {
                 </Button>
               </Link>
               <Link href="/cv-herman-geku.pdf" download>
-                <Button variant="outline" className="group bg-transparent">
+                <Button variant="outline"
+                  className="group bg-transparent border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                >
                   <Download className="mr-2 h-4 w-4" />
                   Télécharger CV
                 </Button>
