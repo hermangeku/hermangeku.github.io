@@ -34,5 +34,5 @@ jobs:
           username: ${{ secrets.HERMAN_USER }}
           password: ${{ secrets.HERMAN_PASSWORD }}
           local-dir: ./dist/
-          server-dir: /httpdocs/herman.santukanda.org/
+          server-dir: /herman.santukanda.org/
           # server-dir: /app.geluxapp.com/
