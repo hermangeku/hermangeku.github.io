@@ -83,7 +83,7 @@ export default function PortfolioPage() {
               </Link>
               <Link href="/cv-herman-geku.pdf" download>
                 <Button variant="outline"
-                  className="group bg-transparent border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
+                  className="group bg-transparent border-primary text-primary hover:bg-primary hover:text-primary-foreground dark:border-primary dark:text-primary dark:hover:bg-primary dark:hover:text-primary-foreground transition-colors"
                 >
                   <Download className="mr-2 h-4 w-4" />
                   Télécharger CV
