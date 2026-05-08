@@ -1,8 +1,6 @@
-
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
-  ArrowRight,
   Code,
   Database,
   Download,
@@ -48,17 +46,19 @@ export default function PortfolioPage() {
           <div className="flex-1 space-y-6 text-center md:text-left">
             <div>
               <h1 className="text-balance text-4xl font-bold tracking-tight md:text-5xl">
-                Bonjour, je suis Herman Geku.
+                J'aide les entreprises a lancer des produits web fiables et
+                rentables.
               </h1>
               <p className="mt-2 text-2xl font-medium text-muted-foreground md:text-3xl">
-                Développeur Full-Stack.
+                Herman Geku - Developpeur Full-Stack React, Next.js, Node.js
               </p>
             </div>
 
             <p className="text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-              Je crée des applications web modernes et performantes avec une
-              attention particulière portée à l'expérience utilisateur et à la
-              qualité du code.
+              Je conçois des applications rapides, intuitives et maintenables
+              qui transforment des idees en resultats mesurables: plus
+              d'utilisateurs actifs, une meilleure conversion et des workflows
+              simplifiés pour les equipes.
             </p>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
@@ -78,15 +78,16 @@ export default function PortfolioPage() {
                   >
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                   </svg>
-                  Contact WhatsApp
+                  Discutons de votre projet
                 </Button>
               </Link>
               <Link href="/cv-herman-geku.pdf" download>
-                <Button variant="outline"
+                <Button
+                  variant="outline"
                   className="group bg-transparent border-primary text-primary hover:bg-primary hover:text-primary-foreground dark:border-primary dark:text-primary dark:hover:bg-primary dark:hover:text-primary-foreground transition-colors"
                 >
                   <Download className="mr-2 h-4 w-4" />
-                  Télécharger CV
+                  Voir mon CV
                 </Button>
               </Link>
             </div>
@@ -101,30 +102,30 @@ export default function PortfolioPage() {
 
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>
-                Développeur full-stack passionné avec plus de 5 ans d'expérience
-                dans la création d'applications web scalables et performantes.
-                Je me spécialise dans l'écosystème JavaScript moderne, avec une
-                expertise approfondie en React, Next.js, Node.js et TypeScript.
+                Developpeur full-stack avec 5+ ans d'experience, je construis
+                des interfaces claires et des backends robustes pour des
+                startups, PME et equipes produit qui veulent livrer vite sans
+                sacrifier la qualite.
               </p>
 
               <p>
-                Mon approche combine une solide compréhension des principes
-                d'architecture logicielle avec une attention méticuleuse aux
-                détails de l'interface utilisateur. Je crois fermement en
-                l'importance d'écrire du code propre, maintenable et bien testé.
+                Mon approche est orientee impact: cadrage des besoins, choix
+                techniques pertinents, implementation propre et suivi des
+                performances. Je priorise toujours la lisibilite du code, les
+                tests utiles et l'evolutivite du produit.
               </p>
 
               <p>
-                Au-delà du développement, j'aime partager mes connaissances à
-                travers des articles techniques et contribuer à des projets open
-                source qui font progresser la communauté des développeurs.
+                Si vous cherchez un profil capable de dialoguer avec le
+                business, le design et la technique pour faire avancer un
+                produit concretement, nous pouvons collaborer efficacement.
               </p>
             </div>
 
-            <Button variant="ghost" className="group">
+            {/* <Button variant="ghost" className="group">
               En savoir plus
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
+            </Button> */}
           </div>
 
           {/* Past Experience */}
@@ -141,6 +142,11 @@ export default function PortfolioPage() {
                 <p className="text-sm text-muted-foreground">
                   Jan 2023 <span className="mx-2">·</span> Présent
                 </p>
+                <p className="text-sm text-muted-foreground">
+                  Pilotage de projets web de bout en bout, de la conception au
+                  deploiement, avec un focus sur la performance et la valeur
+                  metier.
+                </p>
               </div>
 
               {/* Experience Item 2 */}
@@ -150,6 +156,11 @@ export default function PortfolioPage() {
                 <p className="text-sm text-muted-foreground">
                   Mar 2020 <span className="mx-2">·</span> Déc 2022
                 </p>
+                <p className="text-sm text-muted-foreground">
+                  Conception de fonctionnalites critiques, optimisation de
+                  l'experience utilisateur et accompagnement d'equipes
+                  pluridisciplinaires.
+                </p>
               </div>
 
               {/* Experience Item 3 */}
@@ -158,6 +169,10 @@ export default function PortfolioPage() {
                 <p className="text-sm text-muted-foreground">StartupHub Inc.</p>
                 <p className="text-sm text-muted-foreground">
                   Jun 2019 <span className="mx-2">·</span> Fév 2020
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Mise en place de produits MVP et iterations rapides basees sur
+                  les retours utilisateurs pour accelerer la traction.
                 </p>
               </div>
             </div>
@@ -181,8 +196,9 @@ export default function PortfolioPage() {
               <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
               <span className="text-sm text-muted-foreground">·</span>
               <p className="text-sm text-muted-foreground">
-                Application complète avec paiements, gestion de stock et tableau
-                de bord administrateur
+                Plateforme complete avec paiements, gestion de stock et tableau
+                de bord admin pour maximiser les ventes et simplifier les
+                operations.
               </p>
             </Link>
 
@@ -198,8 +214,8 @@ export default function PortfolioPage() {
               <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
               <span className="text-sm text-muted-foreground">·</span>
               <p className="text-sm text-muted-foreground">
-                Application collaborative en temps réel pour la gestion de
-                projets d'équipe
+                Outil collaboratif temps reel pour centraliser les priorites,
+                fluidifier la communication et livrer plus vite en equipe.
               </p>
             </Link>
 
@@ -215,8 +231,8 @@ export default function PortfolioPage() {
               <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
               <span className="text-sm text-muted-foreground">·</span>
               <p className="text-sm text-muted-foreground">
-                Visualisation de données en temps réel avec graphiques
-                interactifs et rapports
+                Dashboard de donnees en temps reel avec visualisations claires
+                pour accelerer la prise de decision.
               </p>
             </Link>
 
@@ -232,8 +248,8 @@ export default function PortfolioPage() {
               <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
               <span className="text-sm text-muted-foreground">·</span>
               <p className="text-sm text-muted-foreground">
-                Architecture backend scalable avec authentification JWT et
-                documentation Swagger
+                Backend evolutif avec authentification securisee et
+                documentation claire pour integrer plus rapidement.
               </p>
             </Link>
 
@@ -249,8 +265,8 @@ export default function PortfolioPage() {
               <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
               <span className="text-sm text-muted-foreground">·</span>
               <p className="text-sm text-muted-foreground">
-                Application React Native cross-platform avec synchronisation
-                offline
+                App React Native multiplateforme avec synchronisation hors ligne
+                pour une experience fiable sur le terrain.
               </p>
             </Link>
           </div>
@@ -363,9 +379,10 @@ export default function PortfolioPage() {
           <div className="grid gap-12 md:grid-cols-1">
             <div className="space-y-6">
               <p className="leading-relaxed text-muted-foreground">
-                Vous avez un projet en tête ou souhaitez discuter d'une
-                opportunité de collaboration ? N'hésitez pas à me contacter. Je
-                réponds généralement dans les 24 heures.
+                Vous recrutez un developpeur full-stack ou vous lancez un
+                produit digital ? Ecrivez-moi avec votre objectif, vos delais
+                et votre contexte: je vous propose une approche concrete et un
+                plan d'action clair sous 24h.
               </p>
 
               <div className="space-y-4">
