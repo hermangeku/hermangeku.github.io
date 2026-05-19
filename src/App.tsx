@@ -25,6 +25,7 @@ const Link = ({ href, children, ...props }: any) => {
 };
 
 import { ModeToggle } from "@/components/mode-toggle";
+import { portfolioItems } from "@/lib/data";
 
 export default function PortfolioPage() {
   const [language, setLanguage] = useState<"fr" | "en">("fr");
@@ -226,95 +227,24 @@ export default function PortfolioPage() {
           </h2>
 
           <div className="space-y-4">
-            <Link
-              href="https://ecommerce-demo.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-baseline gap-3 border-l-2 border-border pl-4 py-2 transition-colors hover:border-foreground"
-            >
-              <h3 className="font-semibold group-hover:text-foreground">
-                {isFr ? "Plateforme E-commerce" : "E-commerce Platform"}
-              </h3>
-              <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-              <span className="text-sm text-muted-foreground">·</span>
-              <p className="text-sm text-muted-foreground">
-                {isFr
-                  ? "Plateforme complete avec paiements, gestion de stock et tableau de bord admin pour maximiser les ventes et simplifier les operations."
-                  : "Complete platform with payments, inventory management, and an admin dashboard to maximize sales and streamline operations."}
-              </p>
-            </Link>
-
-            <Link
-              href="https://task-manager-demo.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-baseline gap-3 border-l-2 border-border pl-4 py-2 transition-colors hover:border-foreground"
-            >
-              <h3 className="font-semibold group-hover:text-foreground">
-                {isFr ? "Gestionnaire de Taches" : "Task Manager"}
-              </h3>
-              <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-              <span className="text-sm text-muted-foreground">·</span>
-              <p className="text-sm text-muted-foreground">
-                {isFr
-                  ? "Outil collaboratif temps reel pour centraliser les priorites, fluidifier la communication et livrer plus vite en equipe."
-                  : "Real-time collaborative tool to centralize priorities, improve communication, and ship faster as a team."}
-              </p>
-            </Link>
-
-            <Link
-              href="https://analytics-dashboard-demo.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-baseline gap-3 border-l-2 border-border pl-4 py-2 transition-colors hover:border-foreground"
-            >
-              <h3 className="font-semibold group-hover:text-foreground">
-                {isFr ? "Tableau de Bord Analytics" : "Analytics Dashboard"}
-              </h3>
-              <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-              <span className="text-sm text-muted-foreground">·</span>
-              <p className="text-sm text-muted-foreground">
-                {isFr
-                  ? "Dashboard de donnees en temps reel avec visualisations claires pour accelerer la prise de decision."
-                  : "Real-time analytics dashboard with clear visualizations to speed up decision-making."}
-              </p>
-            </Link>
-
-            <Link
-              href="https://github.com/hermangeku/restful-api"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-baseline gap-3 border-l-2 border-border pl-4 py-2 transition-colors hover:border-foreground"
-            >
-              <h3 className="font-semibold group-hover:text-foreground">
-                API RESTful
-              </h3>
-              <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-              <span className="text-sm text-muted-foreground">·</span>
-              <p className="text-sm text-muted-foreground">
-                {isFr
-                  ? "Backend evolutif avec authentification securisee et documentation claire pour integrer plus rapidement."
-                  : "Scalable backend with secure authentication and clear documentation for faster integrations."}
-              </p>
-            </Link>
-
-            <Link
-              href="https://github.com/hermangeku/mobile-app"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-baseline gap-3 border-l-2 border-border pl-4 py-2 transition-colors hover:border-foreground"
-            >
-              <h3 className="font-semibold group-hover:text-foreground">
-                {isFr ? "Application Mobile" : "Mobile Application"}
-              </h3>
-              <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-              <span className="text-sm text-muted-foreground">·</span>
-              <p className="text-sm text-muted-foreground">
-                {isFr
-                  ? "App React Native multiplateforme avec synchronisation hors ligne pour une experience fiable sur le terrain."
-                  : "Cross-platform React Native app with offline sync for reliable field usage."}
-              </p>
-            </Link>
+            {portfolioItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-baseline gap-3 border-l-2 border-border pl-4 py-2 transition-colors hover:border-foreground"
+              >
+                <h3 className="font-semibold group-hover:text-foreground">
+                  {isFr ? item.title.fr : item.title.en}
+                </h3>
+                <ExternalLink className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+                <span className="text-sm text-muted-foreground">·</span>
+                <p className="text-sm text-muted-foreground">
+                  {isFr ? item.description.fr : item.description.en}
+                </p>
+              </Link>
+            ))}
           </div>
         </section>
 
