@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://h2g-apps-store.github.io/hg-folio/sitemap.xml
+Sitemap: https://hermangeku.github.io/sitemap.xml
