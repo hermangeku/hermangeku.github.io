@@ -39,6 +39,7 @@ export type Translations = {
   };
   portfolio: {
     title: string;
+    confidential: string;
     items: { title: string; description: string; href: string }[];
   };
   skills: {
@@ -117,6 +118,7 @@ export const translations: Record<Lang, Translations> = {
     },
     portfolio: {
       title: "Portfolio",
+      confidential: "Projet confidentiel",
       items: [],
     },
     skills: {
@@ -142,7 +144,12 @@ export const translations: Record<Lang, Translations> = {
         },
         {
           label: "DevOps & Outils",
-          items: ["Git & GitHub", "Docker & CI/CD", "Vercel & AWS", "Jest & Testing Library"],
+          items: [
+            "Git & GitHub",
+            "Docker & CI/CD",
+            "Vercel & AWS",
+            "Jest & Testing Library",
+          ],
         },
       ],
       softTitle: "Soft Skills",
@@ -183,7 +190,7 @@ export const translations: Record<Lang, Translations> = {
       title: "Contact",
       description:
         "Vous recrutez un développeur full-stack ou vous lancez un produit digital ? Écrivez-moi avec votre objectif, vos délais et votre contexte : je vous propose une approche concrète et un plan d'action clair sous 24h.",
-      email: "herman.geku@example.com",
+      email: "kg.geku@gmail.com",
       linkedin: "linkedin.com/in/hermangeku",
       github: "github.com/hermangeku",
     },
@@ -247,6 +254,7 @@ export const translations: Record<Lang, Translations> = {
     },
     portfolio: {
       title: "Portfolio",
+      confidential: "Confidential project",
       items: [],
     },
     skills: {
@@ -272,7 +280,12 @@ export const translations: Record<Lang, Translations> = {
         },
         {
           label: "DevOps & Tools",
-          items: ["Git & GitHub", "Docker & CI/CD", "Vercel & AWS", "Jest & Testing Library"],
+          items: [
+            "Git & GitHub",
+            "Docker & CI/CD",
+            "Vercel & AWS",
+            "Jest & Testing Library",
+          ],
         },
       ],
       softTitle: "Soft Skills",
@@ -313,7 +326,7 @@ export const translations: Record<Lang, Translations> = {
       title: "Contact",
       description:
         "Hiring a full-stack developer or launching a digital product? Share your goals, timeline, and context, and I will propose a concrete approach and clear action plan within 24 hours.",
-      email: "herman.geku@example.com",
+      email: "kg.geku@gmail.com",
       linkedin: "linkedin.com/in/hermangeku",
       github: "github.com/hermangeku",
     },

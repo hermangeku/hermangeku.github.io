@@ -1,5 +1,7 @@
 export type PortfolioItem = {
-  href: string;
+  href?: string;
+  confidential?: boolean;
+  period?: string;
   title: {
     fr: string;
     en: string;
