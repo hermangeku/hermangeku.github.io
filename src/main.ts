@@ -38,6 +38,25 @@ function applyTheme(theme: 'dark' | 'light') {
 
 let lang: Lang = getLang();
 
+// ---------- Animation au scroll ----------
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    }
+  },
+  { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+);
+
+const rv = (delay = 0) => `reveal" style="--reveal-delay:${delay}ms`;
+
+function observeReveals() {
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => revealObserver.observe(el));
+}
+
 // ---------- Rendu ----------
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -49,9 +68,9 @@ function render() {
 
   const portfolioHtml = portfolioItems
     .map(
-      (item) => `
+      (item, i) => `
       <a href="${item.href}" target="_blank" rel="noopener noreferrer"
-         class="group flex items-baseline gap-3 border-l-2 border-border py-2 pl-4 transition-colors hover:border-foreground">
+         class="group ${rv(i * 60)} flex items-baseline gap-3 border-l-2 border-border py-2 pl-4 transition-colors hover:border-foreground">
         <span class="font-semibold">${esc(item.title[lang])}</span>
         <span class="text-muted-foreground transition-opacity group-hover:opacity-0">${icons.arrow}</span>
         <span class="-ml-7 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">${icons.arrow}</span>
@@ -63,8 +82,8 @@ function render() {
 
   const experienceHtml = t.experience.items
     .map(
-      (item) => `
-      <div class="relative border-l border-border pb-8 pl-6 last:pb-0">
+      (item, i) => `
+      <div class="${rv(i * 100)} relative border-l border-border pb-8 pl-6 last:pb-0">
         <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-foreground/40"></span>
         <h3 class="font-semibold">${esc(item.title)}</h3>
         <p class="text-sm text-muted-foreground">${esc(item.company)}</p>
@@ -88,8 +107,8 @@ function render() {
 
   const softSkillsHtml = t.skills.softSkills
     .map(
-      (skill) => `
-      <div class="rounded-xl border border-border p-4">
+      (skill, i) => `
+      <div class="${rv(200 + i * 60)} rounded-xl border border-border p-4">
         <h3 class="font-semibold">${esc(skill.title)}</h3>
         <p class="mt-1 text-sm leading-relaxed text-muted-foreground">${esc(skill.description)}</p>
       </div>`
@@ -98,8 +117,10 @@ function render() {
 
   const section = (num: string, id: string, title: string, inner: string) => `
     <section id="${id}" class="mb-20 scroll-mt-24">
-      <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">${num}</p>
-      <h2 class="mb-8 text-2xl font-bold md:text-3xl">${esc(title)}</h2>
+      <div class="reveal mb-8">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">${num}</p>
+        <h2 class="text-2xl font-bold md:text-3xl">${esc(title)}</h2>
+      </div>
       ${inner}
     </section>`;
 
@@ -131,12 +152,12 @@ function render() {
     <!-- Hero -->
     <section class="mb-24 flex flex-col items-center text-center">
       <img src="${import.meta.env.BASE_URL}professional-developer-portrait.jpeg" alt="Herman Geku"
-        class="mb-8 h-36 w-36 rounded-full border-4 border-border object-cover md:h-44 md:w-44" />
-      <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground">${esc(t.hero.eyebrow)}</p>
-      <h1 class="max-w-2xl text-3xl font-bold md:text-5xl">${esc(t.hero.headline)}</h1>
-      <p class="mt-4 text-lg font-medium text-muted-foreground md:text-xl">${esc(t.hero.role)}</p>
-      <p class="mt-6 max-w-xl text-pretty leading-relaxed text-muted-foreground">${esc(t.hero.description)}</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        class="reveal mb-8 h-36 w-36 rounded-full border-4 border-border object-cover md:h-44 md:w-44" />
+      <p class="reveal mb-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground" style="--reveal-delay:100ms">${esc(t.hero.eyebrow)}</p>
+      <h1 class="reveal max-w-2xl text-3xl font-bold md:text-5xl" style="--reveal-delay:200ms">${esc(t.hero.headline)}</h1>
+      <p class="reveal mt-4 text-lg font-medium text-muted-foreground md:text-xl" style="--reveal-delay:300ms">${esc(t.hero.role)}</p>
+      <p class="reveal mt-6 max-w-xl text-pretty leading-relaxed text-muted-foreground" style="--reveal-delay:400ms">${esc(t.hero.description)}</p>
+      <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row" style="--reveal-delay:500ms">
         <a href="https://wa.me/+243817877472" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center justify-center gap-2 rounded-lg border border-[#25D366] px-5 py-2.5 text-sm font-medium text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white">
           ${icons.whatsapp}${esc(t.hero.whatsapp)}
@@ -149,7 +170,7 @@ function render() {
     </section>
 
     ${section('01', 'about', t.about.title, `
-      <div class="space-y-4 leading-relaxed text-muted-foreground">
+      <div class="reveal space-y-4 leading-relaxed text-muted-foreground">
         ${t.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
       </div>`)}
 
@@ -159,7 +180,7 @@ function render() {
 
     ${section('04', 'skills', t.skills.title, `
       <div class="space-y-10">
-        <div class="space-y-6">${skillsHtml}</div>
+        <div class="reveal space-y-6">${skillsHtml}</div>
         <div>
           <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">${esc(t.skills.softTitle)}</h3>
           <div class="grid gap-4 sm:grid-cols-2">${softSkillsHtml}</div>
@@ -167,23 +188,23 @@ function render() {
       </div>`)}
 
     ${section('05', 'contact', t.contact.title, `
-      <p class="mb-8 leading-relaxed text-muted-foreground">${esc(t.contact.description)}</p>
+      <p class="reveal mb-8 leading-relaxed text-muted-foreground">${esc(t.contact.description)}</p>
       <div class="grid gap-4 sm:grid-cols-3">
-        <a href="mailto:${esc(t.contact.email)}" class="flex items-center gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-accent">
+        <a href="mailto:${esc(t.contact.email)}" class="reveal flex items-center gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-accent">
           <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent">${icons.mail}</span>
           <span class="min-w-0">
             <span class="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">Email</span>
             <span class="block truncate text-sm">${esc(t.contact.email)}</span>
           </span>
         </a>
-        <a href="https://linkedin.com/in/hermangeku" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-accent">
+        <a href="https://linkedin.com/in/hermangeku" target="_blank" rel="noopener noreferrer" class="reveal flex items-center gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-accent">
           <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent">${icons.linkedin}</span>
           <span class="min-w-0">
             <span class="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">LinkedIn</span>
             <span class="block truncate text-sm">${esc(t.contact.linkedin)}</span>
           </span>
         </a>
-        <a href="https://github.com/hermangeku" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-accent">
+        <a href="https://github.com/hermangeku" target="_blank" rel="noopener noreferrer" class="reveal flex items-center gap-3 rounded-xl border border-border p-4 transition-colors hover:bg-accent">
           <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent">${icons.github}</span>
           <span class="min-w-0">
             <span class="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">GitHub</span>
@@ -196,6 +217,8 @@ function render() {
   <footer class="border-t border-border py-10 text-center">
     <p class="text-sm text-muted-foreground">${esc(t.footer)}</p>
   </footer>`;
+
+  observeReveals();
 }
 
 // ---------- Événements (délégation) ----------
