@@ -1,77 +1,63 @@
-# React + TypeScript + Vite
+# Portfolio — Herman Geku
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site vitrine de **Herman Geku**, développeur Full-Stack (React, Next.js, Node.js).
+Mono-page statique en **TypeScript + Vite + Tailwind CSS**, sans framework JS — bundle ~7,5 ko gzip.
 
-Currently, two official plugins are available:
+🌐 **En ligne** : https://hermangeku.github.io/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fonctionnalités
 
-## React Compiler
+- Landing page unique : hero, à propos, expérience, portfolio, compétences, contact
+- Bilingue **FR / EN** (persisté en `localStorage`)
+- Thème **clair / sombre** avec détection `prefers-color-scheme`
+- Navigation sticky avec ancres, design responsive
+- CV téléchargeable (`public/cv-herman-geku.pdf`, généré depuis `cv/index.html`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+| Outil | Rôle |
+|---|---|
+| [Vite](https://vite.dev/) | Bundler / dev server |
+| TypeScript | Typage (sans framework) |
+| Tailwind CSS v4 | Styles utilitaires + variables CSS (thème) |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Structure
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```
+├── index.html          # Entry HTML (meta SEO, polices, init thème)
+├── src/
+│   ├── main.ts         # Rendu de la page, thème, i18n, événements
+│   ├── i18n.ts         # Traductions FR/EN, expérience, soft skills
+│   ├── data.ts         # Projets du portfolio
+│   └── index.css       # Variables de thème + Tailwind
+├── public/             # Assets statiques (images, CV, favicon, sitemap)
+├── cv/index.html       # Source du CV (génère public/cv-herman-geku.pdf)
+└── .github/workflows/
+    ├── pages.yml       # Build + déploiement GitHub Pages
+    └── main.yml        # CI : build de validation
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Développement
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
-
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```bash
+npm install      # installer les dépendances
+npm run dev      # serveur de dev (http://localhost:5173)
+npm run build    # typecheck + build de production → dist/
+npm run preview  # prévisualiser le build
 ```
 
-<!-- // $59q6El9k -->
+## Déploiement
 
-<!-- hg -->
+GitHub Pages via [Actions](https://github.com/hermangeku/hermangeku.github.io/actions) :
+chaque `push` sur `main` déclenche `pages.yml` (`npm run build:pages` → `vite build`) puis
+le déploiement sur https://hermangeku.github.io/.
+
+## Régénérer le CV
+
+Le PDF est produit depuis `cv/index.html` avec Chrome headless :
+
+```bash
+google-chrome --headless --disable-gpu --no-sandbox \
+  --print-to-pdf="public/cv-herman-geku.pdf" --no-pdf-header-footer \
+  "file://$(pwd)/cv/index.html"
+```
