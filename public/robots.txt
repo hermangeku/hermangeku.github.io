@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://app.geluxapp.com/sitemap.xml
+Sitemap: https://h2g-apps-store.github.io/hg-folio/sitemap.xml

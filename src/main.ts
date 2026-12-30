@@ -130,7 +130,7 @@ function render() {
   <main id="top" class="mx-auto max-w-3xl px-6 pb-24 pt-16 md:pt-24">
     <!-- Hero -->
     <section class="mb-24 flex flex-col items-center text-center">
-      <img src="/professional-developer-portrait.jpeg" alt="Herman Geku"
+      <img src="${import.meta.env.BASE_URL}professional-developer-portrait.jpeg" alt="Herman Geku"
         class="mb-8 h-36 w-36 rounded-full border-4 border-border object-cover md:h-44 md:w-44" />
       <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground">${esc(t.hero.eyebrow)}</p>
       <h1 class="max-w-2xl text-3xl font-bold md:text-5xl">${esc(t.hero.headline)}</h1>
@@ -141,7 +141,7 @@ function render() {
           class="inline-flex items-center justify-center gap-2 rounded-lg border border-[#25D366] px-5 py-2.5 text-sm font-medium text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white">
           ${icons.whatsapp}${esc(t.hero.whatsapp)}
         </a>
-        <a href="/cv-herman-geku.pdf" download
+        <a href="${import.meta.env.BASE_URL}cv-herman-geku.pdf" download
           class="inline-flex items-center justify-center gap-2 rounded-lg border border-primary px-5 py-2.5 text-sm font-medium transition-colors hover:bg-primary hover:text-primary-foreground">
           ${icons.download}${esc(t.hero.resume)}
         </a>
