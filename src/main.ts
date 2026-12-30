@@ -75,19 +75,26 @@ function render() {
   const t = translations[lang];
   const isDark = document.documentElement.classList.contains('dark');
 
-  const portfolioHtml = portfolioItems
-    .map(
-      (item, i) => `
-      <a href="${item.href}" target="_blank" rel="noopener noreferrer"
-         class="group ${rv(i * 60)} flex items-baseline gap-3 border-l-2 border-border py-2 pl-4 transition-colors hover:border-foreground">
-        <span class="font-semibold">${esc(item.title[lang])}</span>
-        <span class="text-muted-foreground transition-opacity group-hover:opacity-0">${icons.arrow}</span>
-        <span class="-ml-7 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100">${icons.arrow}</span>
-        <span class="text-sm text-muted-foreground">·</span>
-        <span class="text-sm text-muted-foreground">${esc(item.description[lang])}</span>
-      </a>`
-    )
-    .join('');
+  const portfolioHtml = `
+    <div class="grid gap-4 sm:grid-cols-2">
+      ${portfolioItems
+        .map(
+          (item, i) => `
+        <a href="${item.href}" target="_blank" rel="noopener noreferrer"
+           class="group ${rv(i * 70)} flex flex-col rounded-xl border border-border p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/40 hover:shadow-md">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <h3 class="font-semibold">${esc(item.title[lang])}</h3>
+            <span class="text-muted-foreground transition-colors group-hover:text-foreground">${icons.arrow}</span>
+          </div>
+          <p class="flex-1 text-sm leading-relaxed text-muted-foreground">${esc(item.description[lang])}</p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+            ${lang === 'fr' ? 'Voir le projet' : 'View project'}
+            <span class="transition-transform group-hover:translate-x-0.5">→</span>
+          </span>
+        </a>`
+        )
+        .join('')}
+    </div>`;
 
   const experienceHtml = t.experience.items
     .map(
@@ -197,7 +204,7 @@ function render() {
 
     ${section('02', 'experience', t.experience.title, `<div>${experienceHtml}</div>`)}
 
-    ${section('03', 'portfolio', t.portfolio.title, `<div class="space-y-1">${portfolioHtml}</div>`)}
+    ${section('03', 'portfolio', t.portfolio.title, portfolioHtml)}
 
     ${section('04', 'skills', t.skills.title, `
       <div class="space-y-10">
