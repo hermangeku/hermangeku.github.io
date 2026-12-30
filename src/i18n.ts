@@ -55,6 +55,10 @@ export type Translations = {
     github: string;
   };
   footer: string;
+  xmas: {
+    message: string;
+    dismiss: string;
+  };
 };
 
 export const translations: Record<Lang, Translations> = {
@@ -184,6 +188,10 @@ export const translations: Record<Lang, Translations> = {
       github: "github.com/hermangeku",
     },
     footer: "© 2026 Herman Geku. Tous droits réservés.",
+    xmas: {
+      message: "Joyeuses fêtes de fin d'année !",
+      dismiss: "Masquer la bannière de fêtes",
+    },
   },
   en: {
     nav: {
@@ -310,5 +318,9 @@ export const translations: Record<Lang, Translations> = {
       github: "github.com/hermangeku",
     },
     footer: "© 2026 Herman Geku. All rights reserved.",
+    xmas: {
+      message: "Happy Holidays!",
+      dismiss: "Dismiss holiday banner",
+    },
   },
 };

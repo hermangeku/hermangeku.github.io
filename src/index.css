@@ -106,6 +106,57 @@
   transform: translateY(0);
 }
 
+/* Bandeau de fêtes */
+.xmas-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #14532d 0%, #166534 45%, #7f1d1d 100%);
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 9px 44px;
+}
+
+.xmas-flake {
+  position: absolute;
+  top: -8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.85);
+  animation: xmas-fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes xmas-fall {
+  to {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+
+.xmas-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, 0.8);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.xmas-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
