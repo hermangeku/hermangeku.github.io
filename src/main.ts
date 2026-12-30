@@ -76,34 +76,37 @@ function render() {
   const t = translations[lang];
   const isDark = document.documentElement.classList.contains('dark');
 
-  const portfolioHtml = `
-    <div class="grid gap-4 sm:grid-cols-2">
-      ${portfolioItems
-        .map((item, i) => {
-          const confidential = item.confidential || !item.href;
-          const badge = item.period
-            ? `<span class="rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-muted-foreground">${esc(item.period)}</span>`
-            : '';
-          const body = `
-            <div class="mb-2 flex items-start justify-between gap-2">
-              <h3 class="font-semibold">${esc(item.title[lang])}</h3>
-              <span class="shrink-0 text-muted-foreground ${confidential ? '' : 'transition-colors group-hover:text-foreground'}">${confidential ? icons.lock : icons.arrow}</span>
-            </div>
-            ${badge ? `<div class="mb-2">${badge}</div>` : ''}
-            <p class="flex-1 text-sm leading-relaxed text-muted-foreground">${esc(item.description[lang])}</p>
-            ${confidential
-              ? `<span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground">${esc(t.portfolio.confidential)}</span>`
-              : `<span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-                  ${lang === 'fr' ? 'Voir le projet' : 'View project'}
-                  <span class="transition-transform group-hover:translate-x-0.5">→</span>
-                </span>`}`;
-          return confidential
-            ? `<div class="${rv(i * 70)} flex flex-col rounded-xl border border-dashed border-border p-5">${body}</div>`
-            : `<a href="${item.href}" target="_blank" rel="noopener noreferrer"
-                 class="group ${rv(i * 70)} flex flex-col rounded-xl border border-border p-5 transition-all hover:-translate-y-0.5 hover:border-foreground/40 hover:shadow-md">${body}</a>`;
-        })
-        .join('')}
-    </div>`;
+  const portfolioHtml = portfolioItems
+    .map((item, i) => {
+      const confidential = item.confidential || !item.href;
+      const period = item.period
+        ? `<span class="shrink-0 text-xs text-muted-foreground">${esc(item.period)}</span>`
+        : '';
+      const desc = `<p class="text-sm text-muted-foreground">${esc(item.description[lang])}</p>`;
+      const icon = `<span class="shrink-0 text-muted-foreground">${confidential ? icons.lock : icons.arrow}</span>`;
+      const label = confidential
+        ? `<span class="text-xs font-medium text-muted-foreground">${esc(t.portfolio.confidential)}</span>`
+        : `<span class="text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">${lang === 'fr' ? 'Voir →' : 'View →'}</span>`;
+
+      const inner = `
+        <div class="flex items-baseline justify-between gap-4">
+          <div class="flex min-w-0 items-baseline gap-3">
+            <h3 class="shrink-0 font-semibold">${esc(item.title[lang])}</h3>
+            ${period}
+          </div>
+          ${icon}
+        </div>
+        <div class="mt-1 flex items-start justify-between gap-4">
+          <div class="min-w-0 flex-1">${desc}</div>
+          ${label}
+        </div>`;
+
+      const cls = `group ${rv(i * 50)} block border-b border-border py-3 last:border-b-0`;
+      return confidential
+        ? `<div class="${cls}">${inner}</div>`
+        : `<a href="${item.href}" target="_blank" rel="noopener noreferrer" class="${cls} transition-colors hover:bg-accent/50">${inner}</a>`;
+    })
+    .join('');
 
   const experienceHtml = t.experience.items
     .map(
